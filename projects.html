@@ -1,0 +1,21 @@
+---
+layout: default
+title: 开源项目
+permalink: /projects/
+---
+<section class="reading directory">
+  <p class="blog-kicker">OPEN SOURCE</p>
+  <h1>开源项目</h1>
+  <p class="reading-deck">一些围绕 GPU 计算与推理系统的工程实践。</p>
+  <div class="project-cards">
+    {% for project in site.data.projects %}
+    <article class="project-card">
+      <p class="blog-kicker">{{ project.category | escape }}</p>
+      <h2><a href="{{ project.url }}">{{ project.name | escape }} ↗</a></h2>
+      <p>{{ project.description | escape }}</p>
+      <p class="stack">{{ project.stack | escape }}</p>
+      {% if project.demo %}<a href="{{ project.demo }}">查看演示 ↗</a>{% endif %}
+    </article>
+    {% endfor %}
+  </div>
+</section>
