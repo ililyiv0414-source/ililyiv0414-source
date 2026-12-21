@@ -1,0 +1,24 @@
+---
+layout: default
+title: 留言墙
+permalink: /guestbook/
+guestbook: true
+description: 在 ilily’s blog 留下问候、想法与建议。
+---
+<section class="reading guestbook-page" aria-labelledby="guestbook-title">
+  <header class="guestbook-intro">
+    <p class="eyebrow">Guestbook</p>
+    <h1 id="guestbook-title">留言墙</h1>
+    <p>路过的朋友，欢迎留下一句话。想法、建议与问候都很珍贵。</p>
+    <div class="guestbook-actions">
+      <a class="guestbook-write" href="https://github.com/ililyiv0414-source/ililyiv0414-source/issues/1#new_comment_field" target="_blank" rel="noopener noreferrer">写留言 ↗</a>
+      <button class="guestbook-refresh" type="button">刷新留言</button>
+    </div>
+    <p class="guestbook-note">使用 GitHub 账号发表留言。留言将公开显示，请勿填写敏感信息。</p>
+  </header>
+  <div class="guestbook-list-heading"><h2>来访留言</h2><span id="guestbook-count"></span></div>
+  <p id="guestbook-status" class="guestbook-status" role="status" aria-live="polite">正在加载留言……</p>
+  <div id="guestbook-list" class="guestbook-list"></div>
+  <button id="guestbook-more" class="guestbook-refresh" type="button" hidden>加载更多</button>
+  <noscript><p>请启用 JavaScript 查看留言，或<a href="https://github.com/ililyiv0414-source/ililyiv0414-source/issues/1">前往 GitHub 查看和发表</a>。</p></noscript>
+</section>
