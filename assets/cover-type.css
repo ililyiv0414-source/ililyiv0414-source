@@ -1,0 +1,35 @@
+@font-face {
+  font-family: "Great Vibes";
+  src: url("great-vibes-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Lake Song";
+  src: url("songti-cover.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  unicode-range: U+5343, U+65E6, U+66AE, U+72B9, U+76F8, U+8F7D, U+9022;
+}
+.photo-cover-copy h1 {
+  font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(56px, 8vw, 110px);
+  line-height: 1.18;
+  letter-spacing: 0;
+}
+.photo-cover-copy p {
+  font-family: "Songti SC", "STSong", "SimSun", "Lake Song", "Noto Serif CJK SC", serif;
+  font-size: clamp(16px, 1.7vw, 23px);
+  font-weight: 500;
+  letter-spacing: .12em;
+  margin-top: 12px;
+}
+.blog-header .blog-brand {
+  font-family: "Great Vibes", "Segoe Script", "Brush Script MT", cursive;
+  font-weight: 400;
+  font-size: clamp(24px, 2.4vw, 32px);
+  letter-spacing: 0;
+}
