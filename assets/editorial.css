@@ -1,0 +1,100 @@
+/* Editorial typography and gentle movement. The cover keeps its own type. */
+@font-face {
+  font-family: "Blog Song";
+  src: url("blog-song.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+}
+:root {
+  --serif: "Times New Roman", "Liberation Serif", "Songti SC", "STSong", "SimSun", "Blog Song", "Noto Serif CJK SC", serif;
+  --sans: var(--serif);
+}
+body { font-family: var(--serif); }
+button, input, select, textarea { font-family: inherit; }
+h1:not(#cover-title), h2, h3, h4, h5, h6 {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.journal-post-foot time { font-family: var(--serif); }
+.journal-post h3, .feed-heading h2, .author-panel h2,
+.side-nav-panel h2, .stats-panel h2, .calendar-panel h2 {
+  font-family: var(--serif);
+  font-weight: 700;
+}
+.journal-post h3 { font-size: clamp(20px, 2.1vw, 26px); }
+.feed-heading h2 { font-size: clamp(27px, 3vw, 36px); }
+.author-panel h2 { font-size: 28px; }
+.journal-post-copy > p, .author-panel p, .stats-panel p,
+.reading-deck, .bio, .description, .article-content {
+  line-height: 1.85;
+}
+.article-content { font-size: 17px; }
+.article-content pre, .article-content code, .article-content kbd, .article-content samp {
+  font-family: "Courier New", monospace;
+}
+.journal-sidebar, .journal-feed { gap: 21px; }
+.journal-post {
+  background: linear-gradient(115deg, rgba(252, 254, 248, .89), rgba(243, 249, 239, .78));
+  border-radius: 24px;
+}
+.journal-post-copy { padding: 23px 26px; }
+.glass-panel { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.post-art { position: relative; overflow: hidden; background-image: none !important; }
+.post-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--art-image) center / cover no-repeat;
+  transition: transform .55s cubic-bezier(.2,.7,.25,1);
+}
+.art-0 { --art-image: url("lake-cover-0.svg"); }
+.art-1 { --art-image: url("lake-cover-1.svg"); }
+.art-2 { --art-image: url("lake-cover-2.svg"); }
+.feed-heading { position: relative; padding-bottom: 11px; }
+.feed-heading::after {
+  content: "";
+  position: absolute;
+  bottom: 0; left: 4px;
+  width: min(180px, 40%); height: 2px;
+  border-radius: 100%;
+  background: linear-gradient(90deg, #829b75, #c7cfad 55%, transparent);
+}
+.reading {
+  background: var(--glass);
+  border: 1px solid var(--glass-border);
+  border-radius: 26px;
+  box-shadow: var(--shadow);
+  padding: clamp(22px, 4vw, 48px);
+  margin: 34px auto 55px;
+  max-width: 840px;
+}
+.blog-shell > .intro, .blog-shell > .work, .blog-shell > .interests {
+  max-width: 880px; margin-inline: auto;
+}
+.blog-shell > .intro { padding: clamp(35px, 6vw, 74px) 0 42px; }
+.project-card { transition: transform .3s ease, box-shadow .3s ease; }
+html.dark .journal-post {
+  background: linear-gradient(115deg, rgba(49,65,51,.95), rgba(37,51,41,.93));
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .glass-panel:hover, .project-card:hover { transform: translateY(-3px); }
+  .journal-post:hover .post-art::before { transform: scale(1.055); }
+}
+.will-reveal {
+  opacity: 0;
+  translate: 0 15px;
+  transition: opacity .65s ease, translate .65s cubic-bezier(.2,.7,.25,1),
+    transform .3s ease, box-shadow .3s ease;
+}
+.will-reveal.is-visible { opacity: 1; translate: 0 0; }
+@media (prefers-reduced-motion: reduce) {
+  .will-reveal { opacity: 1; translate: none; }
+  .glass-panel, .project-card, .post-art::before, .will-reveal { transition: none; }
+}
+@media (max-width: 680px) {
+  .journal-post-copy { padding: 16px; }
+  .journal-post h3 { font-size: 19px; }
+  .reading { margin: 16px auto 32px; border-radius: 18px; }
+  .journal-sidebar, .journal-feed { gap: 14px; }
+}
