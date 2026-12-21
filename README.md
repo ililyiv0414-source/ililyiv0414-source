@@ -1,4 +1,4 @@
-# Jiali Li · 李佳丽
+# Jiali Li 
 
 GPU computing and LLM inference systems.
 
