@@ -38,4 +38,6 @@
     }
   }
   input.addEventListener('input', render);
+  const initial = new URLSearchParams(location.search).get('q');
+  if (initial) { input.value = initial; render(); }
 })();
