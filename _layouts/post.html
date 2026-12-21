@@ -1,0 +1,11 @@
+---
+layout: default
+---
+<article class="reading">
+  <a class="back-link" href="{{ '/archive/' | relative_url }}">← 返回归档</a>
+  <p class="post-meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%Y.%m.%d' }}</time><span>·</span>{{ page.category }}</p>
+  <h1>{{ page.title | escape }}</h1>
+  <p class="reading-deck">{{ page.description | escape }}</p>
+  <div class="tag-line">{% for tag in page.tags %}<a href="{{ '/tags/' | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{% endfor %}</div>
+  <div class="article-content">{{ content }}</div>
+</article>
