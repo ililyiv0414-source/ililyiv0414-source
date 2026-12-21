@@ -1,0 +1,21 @@
+- name: mini_sglang
+  category: Inference systems
+  url: https://github.com/ililyiv0414-source/mini_sglang
+  demo: https://ililyiv0414-source.github.io/mini_sglang/demo/
+  description: A single-GPU Qwen3 inference engine exploring paged KV cache, Triton attention, and batched decoding. Includes A800 workload benchmarks.
+  stack: Python · PyTorch · Triton
+- name: nano-vllm
+  category: Inference optimization
+  url: https://github.com/ililyiv0414-source/nano-vllm
+  description: An inference lab built on nano-vLLM, with KV cache diagnostics, CPU/CUDA profiling, and an opt-in greedy sampling fast path.
+  stack: Python · PyTorch · CUDA
+- name: CUDA Softmax
+  category: GPU kernels
+  url: https://github.com/ililyiv0414-source/softmax-kernel
+  description: Reproducible Softmax kernels with reusable device workspaces and PyTorch integration. Includes correctness tests, sanitizer checks, and A10 benchmarks.
+  stack: C++17 · CUDA · PyTorch
+- name: Triton LayerNorm Backward
+  category: GPU kernels
+  url: https://github.com/ililyiv0414-source/layernorm-backward-triton
+  description: A BF16 backward prototype for wide features, using tiled reductions to explore compilation cost and runtime on A800.
+  stack: Python · Triton · PyTorch
