@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320">
+<defs>
+<linearGradient id="bg" x2="1" y2="1"><stop stop-color="#101b32"/><stop offset="1" stop-color="#124d50"/></linearGradient>
+<pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8adbd1" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="1200" height="320" rx="18" fill="url(#bg)"/>
+<rect width="1200" height="320" rx="18" fill="url(#grid)"/>
+<g fill="none" stroke="#63ddc8" stroke-width="2" opacity=".7">
+<path d="M670 240 Q720 80 770 170 T870 170 T970 170 T1070 170 T1170 170"/>
+<path d="M670 260 Q720 100 770 190 T870 190 T970 190 T1070 190 T1170 190" opacity=".45"/>
+<path d="M670 220 Q720 60 770 150 T870 150 T970 150 T1070 150 T1170 150" opacity=".45"/>
+<path d="M790 45h110l25 25h125m-15 200h70l25-25h45"/>
+</g>
+<text x="65" y="100" font-family="Arial,sans-serif" font-size="17" letter-spacing="5" fill="#6be1cd">ENGINEERING PORTFOLIO</text>
+<text x="62" y="183" font-family="Arial,sans-serif" font-weight="700" font-size="68" fill="#f0f7ff">Jiali Li</text>
+<text x="65" y="228" font-family="Arial,sans-serif" font-size="23" fill="#b5d3df">GPU Computing · AI Infra · Digital Systems</text>
+</svg>
