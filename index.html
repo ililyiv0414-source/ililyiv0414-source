@@ -2,15 +2,16 @@
 layout: default
 title: 技术笔记
 ---
-<section class="journal-cover" aria-labelledby="cover-title">
-  <div class="cover-copy">
-    <p class="cover-eyebrow">JIALI LI · PERSONAL BLOG</p>
-    <h1 id="cover-title">ilily’s notes</h1>
-    <p>记录 GPU 计算、推理系统与工程实践</p>
+<section class="photo-cover" aria-labelledby="cover-title">
+  <div class="photo-cover-copy">
+    <h1 id="cover-title">Jiali Li's blog</h1>
+    <p>记录思考，持续探索。</p>
   </div>
-  <svg class="cover-wave" viewBox="0 0 1440 58" preserveAspectRatio="none" aria-hidden="true"><path d="M0 25Q180 55 360 33T720 30T1080 25T1440 17V58H0Z" fill="var(--page-bg)"/></svg>
+  <a class="cover-scroll" href="#journal-content" aria-label="向下浏览文章">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-down"/></svg>
+  </a>
 </section>
-<div class="journal-container">
+<div class="journal-container" id="journal-content">
   <div class="home-search" data-index="{{ '/search-index.json' | relative_url }}">
     <form action="{{ '/search/' | relative_url }}" method="get" role="search">
       <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
