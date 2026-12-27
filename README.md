@@ -4,7 +4,7 @@
   <a href="https://ililyiv0414-source.github.io/ililyiv0414-source/"><b>博客首页</b></a>　 · 　<a href="https://ililyiv0414-source.github.io/ililyiv0414-source/archive/">文章归档</a>　 · 　<a href="https://ililyiv0414-source.github.io/ililyiv0414-source/projects/">项目</a>　 · 　<a href="https://ililyiv0414-source.github.io/ililyiv0414-source/guestbook/">留言墙</a>
 </p>
 
-### Hi, I'm Jiali Li
+### Hi, I'm ilily
 
 I'm a Communication Engineering undergraduate at Sun Yat-sen University. I work on GPU computing and LLM inference systems. My [blog](https://ililyiv0414-source.github.io/ililyiv0414-source/) is where I write about what I learn from profiling kernels and tracing how inference engines use memory.
 
