@@ -75,7 +75,6 @@
 .cover-scroll:hover { color: white; }
 .journal-container { padding-top: 32px; scroll-margin-top: 62px; }
 .journal-container .home-search { margin: 0 auto 28px; }
-.petals { display: none; }
 @media (max-width: 760px) {
   .blog-header .blog-bar, .home-page .blog-header .blog-bar { min-height: 56px; padding: 0 15px; gap: 9px; }
   .cover-nav-wrap { display: none; position: absolute; top: 56px; right: 12px; margin: 0; }

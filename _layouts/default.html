@@ -8,15 +8,15 @@
   <script>try{if(localStorage.getItem('ilily-theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script>
   <link rel="stylesheet" href="{{ '/assets/site.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/blog.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/journal-theme.css' | relative_url }}">
-  <link rel="stylesheet" href="{{ '/assets/photo-cover-v2.css' | relative_url }}">
+  <link rel="stylesheet" href="{{ '/assets/journal-theme.css' | relative_url }}?v=petals1">
+  <link rel="stylesheet" href="{{ '/assets/photo-cover-v2.css' | relative_url }}?v=petals1">
   <link rel="stylesheet" href="{{ '/assets/lake-palette.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/cover-type.css' | relative_url }}">
   <link rel="stylesheet" href="{{ '/assets/editorial.css' | relative_url }}">
   {% if page.guestbook %}<link rel="stylesheet" href="{{ '/assets/guestbook.css' | relative_url }}">{% endif %}
   {% if page.guestbook %}<script src="{{ '/assets/guestbook.js' | relative_url }}" defer></script>{% endif %}
   <script src="{{ '/assets/editorial-reveal.js' | relative_url }}" defer></script>
-  <script src="{{ '/assets/theme.js' | relative_url }}" defer></script>
+  <script src="{{ '/assets/theme.js' | relative_url }}?v=petals1" defer></script>
   <script src="{{ '/assets/cover-nav.js' | relative_url }}" defer></script>
 </head>
 <body{% if page.url == '/' %} class="home-page"{% endif %}>
