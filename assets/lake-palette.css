@@ -18,6 +18,11 @@ body {
     linear-gradient(145deg, #f4f6ed, #eaf0e6 62%, #e0e9dc);
   background-attachment: fixed;
 }
+html:not(.dark) body.home-page {
+  background-image: radial-gradient(ellipse at 88% 18%, #dce9ed, transparent 48%),
+    radial-gradient(ellipse at 8% 62%, #f5f2e8, transparent 46%),
+    linear-gradient(150deg, #f6f7f2, #eaf1ee 58%, #deeae8);
+}
 .blog-header { border-color: var(--line); }
 .home-page .blog-header.is-scrolled { background: var(--glass-strong); }
 .blog-header .cover-nav a:hover, .article-menu summary:hover { color: var(--accent); }

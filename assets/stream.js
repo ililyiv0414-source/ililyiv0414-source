@@ -55,12 +55,13 @@
       float light = noise(q*vec2(2.4,3.6)+refraction+time*.09);
       float edge = abs(light-.5);
       float caustic = (1.-smoothstep(.004,.062,edge))*smoothstep(.33,.8,slope);
-      vec3 water = mix(vec3(.20,.54,.48),vec3(.73,.88,.73),canopy);
-      water = mix(water,vec3(.69,.91,.93),smoothstep(.34,.7,slope)*.82);
-      water += vec3(.26,.23,.13)*caustic + .11*rings;
-      water += .54*smoothstep(.71,.87,slope+.12*light);
+      // Muted blue-grey shade, pale willow reflections and warm sky glints.
+      vec3 water = mix(vec3(.35,.56,.61),vec3(.78,.84,.76),canopy);
+      water = mix(water,vec3(.84,.93,.96),smoothstep(.31,.74,slope)*.78);
+      water += vec3(.15,.14,.11)*caustic + .075*rings;
+      water = mix(water,vec3(1.,.99,.95),.84*smoothstep(.68,.87,slope+.12*light));
       float bank = smoothstep(.24,.51,abs(uv.x-.5));
-      gl_FragColor = vec4(mix(vec3(.88,.93,.85),water,.24+.72*bank),1.);
+      gl_FragColor = vec4(mix(vec3(.91,.94,.93),water,.22+.72*bank),1.);
     }`;
 
   const program = gl.createProgram();
