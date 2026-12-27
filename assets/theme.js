@@ -35,6 +35,10 @@ if (journalContent) {
     petals.append(petal);
   }
   journalContent.append(petals);
+  const water = document.createElement('canvas');
+  water.className = 'journal-water';
+  water.setAttribute('aria-hidden', 'true');
+  journalContent.prepend(water);
 
   // Cut holes in the animation layer, including over translucent panels.
   const panels = journalContent.querySelectorAll('.glass-panel, .home-search, .feed-heading');
@@ -43,6 +47,7 @@ if (journalContent) {
     const origin = journalContent.getBoundingClientRect();
     const rect = (x, y, w, h) => `M${x} ${y}h${w}v${h}h-${w}Z`;
     let path = rect(0, 0, width, origin.height);
+    let waterPath = path;
     for (const panel of panels) {
       // Use layout positions so the entrance animation cannot shift the holes.
       let x = origin.left, y = 0;
@@ -51,9 +56,16 @@ if (journalContent) {
         y += node.offsetTop;
       }
       path += rect(x - 3, y - 4, panel.offsetWidth + 6, panel.offsetHeight + 8);
+      const w = panel.offsetWidth, h = panel.offsetHeight;
+      const r = Math.min(24, w / 2, h / 2);
+      waterPath += `M${x+r} ${y} H${x+w-r} q${r} 0 ${r} ${r} V${y+h-r} q0 ${r} -${r} ${r} H${x+r} q-${r} 0 -${r} -${r} V${y+r} q0 -${r} ${r} -${r}Z`;
     }
     petals.style.left = -origin.left + 'px';
     petals.style.width = width + 'px';
+    water.style.left = petals.style.left;
+    water.style.width = petals.style.width;
+    water.style.clipPath = `path(evenodd, "${waterPath}")`;
+    water.hidden = !water.style.clipPath;
     petals.style.clipPath = `path(evenodd, "${path}")`;
     petals.hidden = !petals.style.clipPath;
   };

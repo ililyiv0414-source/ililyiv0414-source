@@ -168,7 +168,15 @@ body {
 .dark .home-search button, .dark .calendar-grid .has-post { color: #38241e; }
 .dark .article-content code, .dark .article-content pre { background: #49383d; }
 .dark .blog-bar nav a:hover, .dark .blog-bar nav a[aria-current="page"] { background: rgba(237,177,140,.14); }
-#journal-content { position: relative; }
+#journal-content { position: relative; isolation: isolate; }
+.journal-water {
+  visibility: hidden;
+  position: absolute; top: 0; height: 100%; pointer-events: none; z-index: -1;
+  opacity: .66;
+  mask-image: linear-gradient(transparent, #000 7%, #000 93%, transparent);
+}
+.dark .journal-water { opacity: .21; filter: brightness(.66); }
+@media (prefers-reduced-motion: reduce) { .journal-water { display: none; } }
 #journal-content:has(.home-results:not([hidden])) .petals { visibility: hidden; }
 .petals {
   position: absolute; inset: 0; pointer-events: none; overflow: hidden;
