@@ -4,9 +4,10 @@
   const input = document.getElementById('search-input');
   const status = document.getElementById('search-status');
   const results = document.getElementById('search-results');
-  let posts;
+  let revision = 0;
   let loading;
   async function render() {
+    const current = ++revision;
     const query = input.value.trim().toLowerCase();
     results.replaceChildren();
     if (!query) { status.textContent = '输入关键词开始搜索。'; return; }
@@ -15,8 +16,8 @@
         if (!r.ok) throw new Error('index unavailable');
         return r.json();
       });
-      posts = await loading;
-      if (input.value.trim().toLowerCase() !== query) return;
+      const posts = await loading;
+      if (current !== revision) return;
       const words = query.split(/\s+/);
       const matches = posts.filter(p => {
         const text = [p.title, p.description, ...p.tags].join(' ').toLowerCase();
@@ -34,6 +35,7 @@
       });
     } catch {
       loading = undefined;
+      if (current !== revision) return;
       status.textContent = '搜索索引加载失败，请稍后重试。';
     }
   }

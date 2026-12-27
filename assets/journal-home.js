@@ -50,10 +50,20 @@
       }
     }
   });
+  function dismissResults() {
+    // Ignore pending index requests after the visitor closes the dropdown.
+    revision++;
+    results.hidden = true;
+  }
   document.addEventListener('click', e => {
-    if (!search.contains(e.target)) results.hidden = true;
+    if (!search.contains(e.target)) dismissResults();
   });
-  search.addEventListener('keydown', e => { if (e.key === 'Escape') results.hidden = true; });
+  search.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    e.preventDefault();
+    dismissResults();
+    input.focus();
+  });
   const grid = calendar.querySelector('.calendar-grid');
   const label = calendar.querySelector('.calendar-month');
   const selection = calendar.querySelector('.calendar-selection');
