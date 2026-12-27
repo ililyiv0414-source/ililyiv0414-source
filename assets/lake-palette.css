@@ -19,9 +19,9 @@ body {
   background-attachment: fixed;
 }
 html:not(.dark) body.home-page {
-  background-image: radial-gradient(ellipse at 88% 18%, #dce9ed, transparent 48%),
-    radial-gradient(ellipse at 8% 62%, #f5f2e8, transparent 46%),
-    linear-gradient(150deg, #f6f7f2, #eaf1ee 58%, #deeae8);
+  background-image: radial-gradient(ellipse at 92% 16%, #e1e9d7, transparent 43%),
+    radial-gradient(ellipse at 6% 58%, #f0e9cb, transparent 42%),
+    linear-gradient(145deg, #f8f6eb, #eef0e2 62%, #e5ead9);
 }
 .blog-header { border-color: var(--line); }
 .home-page .blog-header.is-scrolled { background: var(--glass-strong); }
