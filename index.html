@@ -62,12 +62,7 @@ title: 技术笔记
           </div>
         </div>
         {% if post.figure %}
-        <figure class="paper-art">
-          <a class="paper-preview" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title | escape }}">
-            <img src="{{ post.figure | relative_url }}" alt="{{ post.figure_alt | escape }}" loading="lazy">
-          </a>
-          <figcaption><a href="{{ post.paper | escape }}" title="查看原论文中的插图">{{ post.figure_credit | escape }} ↗</a></figcaption>
-        </figure>
+        <a class="post-art paper-cover" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title | escape }}" title="{{ post.figure_alt | escape }} · {{ post.figure_credit | escape }}" style="--art-image: url('{{ post.figure | relative_url }}')"></a>
         {% else %}
         <a class="post-art art-{{ art }}" href="{{ post.url | relative_url }}" aria-label="阅读 {{ post.title | escape }}"></a>
         {% endif %}
