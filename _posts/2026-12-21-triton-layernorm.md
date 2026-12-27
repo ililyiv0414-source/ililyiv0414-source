@@ -1,5 +1,9 @@
 ---
 layout: post
+figure: /assets/papers/layernorm.png
+figure_alt: "Liger 与 Hugging Face 的 LayerNorm 内核耗时对比"
+figure_credit: "Liger Kernel · Fig. 2(e)"
+paper: "https://arxiv.org/pdf/2410.10989#page=9"
 title: "Triton 笔记：宽特征 LayerNorm 的反向计算"
 description: 记录分块归约如何影响寄存器压力、编译时间与运行时开销。
 category: GPU 计算

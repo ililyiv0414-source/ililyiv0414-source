@@ -1,5 +1,9 @@
 ---
 layout: post
+figure: /assets/papers/pagedattention.png
+figure_alt: "vLLM 通过块表将逻辑 KV 块映射到物理块"
+figure_credit: "vLLM · Fig. 6"
+paper: "https://arxiv.org/pdf/2309.06180#page=6"
 title: "推理笔记：分页 KV Cache 在解决什么问题"
 description: 从连续显存分配的局限出发，理解逻辑块、物理块与页表映射。
 category: 推理系统

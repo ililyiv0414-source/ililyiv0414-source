@@ -1,5 +1,9 @@
 ---
 layout: post
+figure: /assets/papers/emotion2vec.png
+figure_alt: "emotion2vec 的教师网络、学生网络与下游情绪分类"
+figure_credit: "emotion2vec · Fig. 1"
+paper: "https://arxiv.org/pdf/2312.15185#page=3"
 title: "心语开发笔记：一句「我没事」，为什么要画三张情绪图？"
 description: 从一次假想的输入出发，记录文字、语音和视频模型如何接入同一个网页，以及哪些画面会被排除在统计之外。
 category: 项目实践

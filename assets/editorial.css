@@ -40,6 +40,32 @@ h1:not(#cover-title), h2, h3, h4, h5, h6 {
 }
 .journal-post-copy { padding: 23px 26px; }
 .glass-panel { transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.paper-art {
+  flex: 0 0 29%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  background: white;
+  border-left: 1px solid #dee7d9;
+}
+.paper-preview { position: relative; flex: 1; min-height: 124px; }
+.paper-preview img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 12px 10px 6px;
+  object-fit: contain;
+}
+.paper-art figcaption { text-align: center; padding: 4px 6px 9px; font: 12px/1.4 var(--sans); }
+.paper-art figcaption a { color: #426048; text-decoration: none; }
+.paper-art figcaption a:hover { text-decoration: underline; }
+@media (max-width: 620px) {
+  .journal-post:has(.paper-art) { flex-direction: column; }
+  .paper-art { flex: none; border-left: 0; border-top: 1px solid #dee7d9; }
+  .paper-preview { min-height: 175px; }
+}
 .post-art { position: relative; overflow: hidden; background-image: none !important; }
 .post-art::before {
   content: "";

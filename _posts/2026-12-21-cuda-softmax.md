@@ -1,5 +1,9 @@
 ---
 layout: post
+figure: /assets/papers/softmax.png
+figure_alt: "Tesla V100 上三种 Softmax 实现的吞吐量对比"
+figure_credit: "Online Softmax · Fig. 1"
+paper: "https://arxiv.org/pdf/1805.02867#page=5"
 title: "CUDA 笔记：Softmax 的归约与计时"
 description: 梳理数值稳定的 Softmax、Warp 归约以及 GPU 内核计时的边界。
 category: GPU 计算
