@@ -27,22 +27,27 @@
     get('length').textContent = text.value.length + ' / 1000';
     get('clear').disabled = !text.value;
     get('copy').disabled = empty;
-    get('write').textContent = empty ? '去 GitHub 留言 ↗' : '复制并前往 GitHub ↗';
+    get('write').hidden = !empty;
     document.querySelector('.gb-actions small').textContent = empty
       ? '使用 GitHub 账号公开留言。也可以先在这里写好草稿。'
-      : '打开 GitHub 后，在评论框粘贴并点击 Comment 公开发表。';
+      : '先复制草稿，再前往 GitHub 粘贴并发表。';
     feedback.textContent = '';
     try { sessionStorage.setItem(draftKey, text.value); } catch {}
   }
   async function copy() {
+    const draft = text.value.trim();
+    if (!draft) return;
     try {
-      await navigator.clipboard.writeText(text.value.trim());
-      feedback.textContent = '已复制。请在 GitHub 评论框粘贴后点击 Comment 发表。';
+      await navigator.clipboard.writeText(draft);
+      if (text.value.trim() !== draft) return;
+      feedback.textContent = '已复制。请点击下方按钮，在 GitHub 粘贴并点击 Comment 发表。';
     } catch {
+      if (text.value.trim() !== draft) return;
       text.focus();
       text.select();
-      feedback.textContent = '浏览器未允许自动复制，请手动复制选中的文字。';
+      feedback.textContent = '已选中草稿。请手动复制后再点击下方按钮。';
     }
+    get('write').hidden = false;
   }
   document.querySelector('.gb-compose').hidden = false;
   text.addEventListener('input', edit);
@@ -50,7 +55,6 @@
   get('copy').onclick = copy;
   get('write').onclick = () => {
     waiting = true;
-    if (text.value.trim()) copy();
   };
   edit();
 
