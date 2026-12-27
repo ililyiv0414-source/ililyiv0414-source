@@ -169,23 +169,24 @@ body {
 .dark .article-content code, .dark .article-content pre { background: #49383d; }
 .dark .blog-bar nav a:hover, .dark .blog-bar nav a[aria-current="page"] { background: rgba(237,177,140,.14); }
 #journal-content { position: relative; }
+#journal-content:has(.home-results:not([hidden])) .petals { visibility: hidden; }
 .petals {
   position: absolute; inset: 0; pointer-events: none; overflow: hidden;
-  z-index: 3; container-type: size;
+  z-index: 0; container-type: size;
 }
 .petals i {
   position: absolute; top: -48px; left: var(--left); width: var(--size);
-  aspect-ratio: 40 / 46; opacity: .9;
+  aspect-ratio: 24 / 42; opacity: .85;
   animation: journal-fall var(--duration) linear var(--delay) infinite,
              journal-breeze var(--sway) ease-in-out var(--delay) infinite;
 }
 .petals i::before {
   content: ""; display: block; height: 100%;
-  background: url("sakura-petal.svg") center / contain no-repeat;
-  filter: drop-shadow(0 1px 1.5px rgba(63, 83, 55, .23));
+  background: url("sakura-petal.svg?v=silk") center / contain no-repeat;
+  filter: drop-shadow(0 .6px .8px rgba(63, 83, 55, .11));
   animation: journal-flutter var(--turn) linear var(--delay) infinite;
 }
-.petals i:nth-child(3n) { --alpha: .62; filter: blur(.7px); }
+.petals i:nth-child(3n) { --alpha: .62; filter: blur(.35px); }
 .petals i:nth-child(even)::before { animation-direction: reverse; }
 .petals i:nth-child(4n+1) { --lift: -4cqh; }
 @keyframes journal-fall {
