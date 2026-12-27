@@ -174,26 +174,37 @@ body {
   z-index: 3; container-type: size;
 }
 .petals i {
-  position: absolute; top: -24px; left: var(--left); width: var(--size);
-  aspect-ratio: 1.55; opacity: .87;
-  animation: journal-fall var(--duration) linear var(--delay) infinite;
+  position: absolute; top: -48px; left: var(--left); width: var(--size);
+  aspect-ratio: 40 / 46; opacity: .9;
+  animation: journal-fall var(--duration) linear var(--delay) infinite,
+             journal-breeze var(--sway) ease-in-out var(--delay) infinite;
 }
 .petals i::before {
   content: ""; display: block; height: 100%;
-  border-radius: 75% 35% 62% 28% / 78% 42% 68% 30%;
-  background: linear-gradient(155deg, #fff 45%, #fafbf4 68%, #e3e9db);
-  box-shadow: 0 1px 3px rgba(60, 87, 52, .22);
-  animation: journal-flutter var(--sway) ease-in-out var(--delay) infinite alternate;
+  background: url("sakura-petal.svg") center / contain no-repeat;
+  filter: drop-shadow(0 1px 1.5px rgba(63, 83, 55, .23));
+  animation: journal-flutter var(--turn) linear var(--delay) infinite;
 }
-.petals i:nth-child(3n) { opacity: .62; filter: blur(.7px); }
-.petals i:nth-child(even)::before { animation-direction: alternate-reverse; }
+.petals i:nth-child(3n) { --alpha: .62; filter: blur(.7px); }
+.petals i:nth-child(even)::before { animation-direction: reverse; }
+.petals i:nth-child(4n+1) { --lift: -4cqh; }
 @keyframes journal-fall {
-  to { transform: translateY(calc(100cqh + 48px)); }
+  0% { opacity: 0; translate: 0 0; }
+  9%, 91% { opacity: var(--alpha, .88); }
+  100% { opacity: 0; translate: 0 calc(100cqh + 96px); }
+}
+@keyframes journal-breeze {
+  0%, 100% { transform: translate(0, 0); }
+  32% { transform: translate(var(--drift), 1cqh); }
+  45% { transform: translate(calc(var(--drift) * .72), var(--lift, -.8cqh)); }
+  76% { transform: translate(calc(var(--drift) * -.45), .6cqh); }
 }
 @keyframes journal-flutter {
-  0% { transform: translateX(-2vw) rotate(-38deg) rotateX(15deg); }
-  48% { transform: translateX(.6vw) rotate(24deg) rotateX(66deg); }
-  100% { transform: translateX(2.4vw) rotate(112deg) rotateX(8deg); }
+  0% { transform: rotate(-28deg) rotateY(20deg); }
+  25% { transform: rotate(34deg) rotateY(67deg); }
+  53% { transform: rotate(178deg) rotateY(160deg); }
+  78% { transform: rotate(249deg) rotateY(283deg); }
+  100% { transform: rotate(332deg) rotateY(380deg); }
 }
 @media (prefers-reduced-motion: reduce) { .petals { display: none; } .journal-post { transition: none; } }
 @media (max-width: 850px) {
